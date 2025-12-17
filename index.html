@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> 
+    
+    
+    
+    
+    <ul id="user-list">
+
+    </ul>
+  
+
+    <script> 
+
+    const af = document.getElementById("user-list");
+
+
+const data = [12, 5, 8, 130, 44, 9, 2, 77, 21, 56, 3, 99, 14, 28, 1, 65, 7, 38, 11, 50];
+
+const users = [
+  { id: 1, name: "Kamal", age: 22, city: "Marrakech", score: 45  },
+  { id: 2, name: "Sami", age: 30, city: "Rabat", score: 72 },
+  { id: 3, name: "Issam", age: 28, city: "Marrakech", score: 60 },
+  { id: 4, name: "Oualid", age: 19, city: "Agadir", score: 33 },
+  { id: 5, name: "Hassan", age: 33, city: "Casablanca", score: 80 },
+  { id: 6, name: "Robert", age: 33, city: "Oujda", score: 50 },
+  { id: 7, name: "Malcom", age: 33, city: "Nador", score: 21 },
+  { id: 8, name: "Yar", age: 33, city: "Berkane", score: 7 },
+]; 
+
+
+     
+
+
+//Afficher la liste des noms des utilisateurs dans la console.
+let  i   = 0 ;
+
+const  arry_of_name = [];
+
+while ( i < users.length){
+      
+
+    arry_of_name[i] = users[i].name;
+    i++;
+    
+    
+}
+console.log(arry_of_name);
+
+// Ajouter une propriété status:"active" à chaque utilisateur et un bonus de score si >50
+i  = 0;
+while ( i < users.length ) {
+
+
+     users[i].status = "acitve";
+
+     if ( users[i].score  > 50){
+        users[i].score  = users[i].score + 10;
+     }
+
+     console.log(users[i]);
+    i++;
+    
+}
+
+//Ajouter tous les utilisateurs de Marrakech dans <ul id="user-list"></ul>
+
+
+i = 0;
+while (i < users.length){
+    if (users[i].city === "Marrakech"){
+        let  plac_name = document.createElement("li");
+        plac_name.textContent = users[i].name;
+        af.appendChild(plac_name);
+
+        
+    }
+    i++;
+    
+}
+
+//  const  place_afish = [];
+
+//     while ( i < users.length){
+
+//         let j = 0 ;
+
+//     if( users[i].age  >= 19 && users[i].age <= 24)
+
+//     { 
+//           place_afish[j] = users[i];
+//           j++;
+
+//     }
+//     if( users[i].age  >= 25 && users[i].age <= 30)
+//     { 
+//           place_afish[j] = users[i];
+//           j++;
+
+//     }
+//     if( users[i].age  >= 25 && users[i].age <= 30)
+//     { 
+//           place_afish[j] = users[i];
+//           j++;
+
+//     }
+   
+          
+//         i++;
+        
+//     }
+    
+    
+//       console.log(place_afish);
+
+
+// const  arry = {
+
+// };
+
+// let j =0;
+//   while (i < users.length){
+
+    
+//     arry[j].push(users[i]) ;
+    
+//     console.log(arry);
+//     j++;
+//     i++;
+
+
+
+ i = 0;
+
+while (i < users.length){
+  let sum = 0;
+  let count = 0;
+
+  let j = i;
+  while (j < i + 3 && j < users.length) 
+  {
+    sum  = sum + users[j].score;
+    count++;
+    j++;
+  }
+
+  let moyane = sum / count;
+  console.log(moyane);
+
+  i = i + 3;
+}
+
+
+
+      
+
+
+    
+//   }
+
+
+
+
+
+
+     
+
+      
+    </script>
+
+
+    
+</body>
+</html>
